@@ -29,5 +29,5 @@ A build tool is responsible for:
 * Packages can be either pure data (the files in the package can be used as-is without further processing), or some form of input files that need to be built in order to produce the target files.
 * Packages that need to be built need to do two things:
    * Declare a dependency on the build tool(s) needed to build it.
-   * Declare how to carry out a standard set of build actions.  Each declaration can be a direct shell command (not recommended), or the name of a build tool package (may be omitted if there is only a single build tool dependency).
+   * Declare how to carry out a standard set of build actions.  Each declaration can be a direct shell command (not recommended -- it breaks platform-independence, but may be desirable for one-time-use custom builds where it doesn't make sense to create an entire build tool package), or the name of a build tool package (may be omitted if there is only a single build tool dependency).
 * Packages export metadata in standard format (to be defined) describing where to find various contents (e.g., import paths for library packages, executable paths for program packages, build invocation commands for build tools).
