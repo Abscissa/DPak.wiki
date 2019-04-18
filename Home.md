@@ -31,3 +31,9 @@ A build tool is responsible for:
    * Declare a dependency on the build tool(s) needed to build it.
    * Declare how to carry out a standard set of build actions.  Each declaration can be a direct shell command (not recommended -- it breaks platform-independence, but may be desirable for one-time-use custom builds where it doesn't make sense to create an entire build tool package), or the name of a build tool package (may be omitted if there is only a single build tool dependency).
 * Packages export metadata in standard format (to be defined) describing where to find various contents (e.g., import paths for library packages, executable paths for program packages, build invocation commands for build tools).
+
+## Compatibility ##
+
+We don't want to start from scratch, and would like to leverage the existing codebase at `code.dlang.org`.  So we have to maintain backwards compatibility with dub.
+
+* A default build tool (tentatively `dub-build`) will be provided, that invokes `dub build` or otherwise replicates the functionality of `dub build`. Most existing packages will default to this manner of building, so that they will work without any additional effort.
