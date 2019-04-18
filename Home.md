@@ -14,7 +14,7 @@ The package manager is responsible for:
 
 * Creating a dependency graph of a particular package, based on the package's declared dependencies.
     * This may be done by querying one or more package repositories (can be either local or remote) to obtain information about recursive dependencies, and available package versions that might satisfy dependencies.
-* Resolving dependencies to a set of explicit package versions. This is probably the most important and complex task of the package manager. (It is apparently NP-complete if dependencies may have version constraints.)
+* Resolving dependencies to a set of explicit package versions. This is probably the most important and complex task of the package manager. (It is apparently NP-complete if dependencies may have version constraints. [More info...](https://research.swtch.com/version-sat))
 * Downloading dependencies to a local cache.
 * Invoking the build tool needed to build each cached dependency. (N.B.: the package manager does not implement any build code; it only needs to know how to invoke one, in the manner declared by the target package.)
 
