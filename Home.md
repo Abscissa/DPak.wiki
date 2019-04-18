@@ -22,3 +22,12 @@ A build tool is responsible for:
 
 * Transforming a set of input files into the target output files.  How it does this is not relevant to the package manager. For our purposes, it may be regarded as a black box that takes a set of input files and produces a set of output files.
 * Exporting information about where to find the target output files once they have been built, including any metadata such as configuration parameters the user may want to set, compile flags that will be necessary to link with library objects (if the package is a library), or command-line templates for how to invoke the program under various standard actions (if the package is a build tool).
+
+## Package format ##
+
+* Packages are essentially arbitrary collections of files.  Excepting one or two standard manifest files that the package manager will require (containing the declaration of dependencies, how to invoke the build tool, and any other information needed by the package manager), the package manager should not care for how these files are structured.
+* Packages can be either pure data (the files in the package can be used as-is without further processing), or some form of input files that need to be built in order to produce the target files.
+* Packages that need to be built need to do two things:
+   * Declare a dependency on the build tool(s) needed to build it.
+   * Declare how to carry out a standard set of build actions.  Each declaration can be a direct shell command (not recommended), or the name of a build tool package (may be omitted if there is only a single build tool dependency).
+* Packages export metadata in standard format (to be defined) describing where to find various contents (e.g., import paths for library packages, executable paths for program packages, build invocation commands for build tools).
