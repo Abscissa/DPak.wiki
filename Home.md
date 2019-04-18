@@ -1,0 +1,24 @@
+Welcome to the DPak wiki!
+
+(This is just a stub to get things started. Please feel free to move things around, edit/delete stuff.)
+
+# General principles #
+
+These are some general design principles that DPak will follow.  Basically a summary of the forum discussions.
+
+## Separation of concerns ##
+
+Package management and building, although related, are best treated as two separate tasks.  Hence, they are best implemented as two independent, decoupled programs.
+
+The package manager is responsible for:
+
+* Creating a dependency graph of a particular package, based on the package's declared dependencies.
+    * This may be done by querying one or more package repositories (can be either local or remote) to obtain information about recursive dependencies, and available package versions that might satisfy dependencies.
+* Resolving dependencies to a set of explicit package versions. This is probably the most important and complex task of the package manager. (It is apparently NP-complete if dependencies may have version constraints.)
+* Downloading dependencies to a local cache.
+* Invoking the build tool needed to build each cached dependency. (N.B.: the package manager does not implement any build code; it only needs to know how to invoke one, in the manner declared by the target package.)
+
+A build tool is responsible for:
+
+* Transforming a set of input files into the target output files.  How it does this is not relevant to the package manager. For our purposes, it may be regarded as a black box that takes a set of input files and produces a set of output files.
+* Exporting information about where to find the target output files once they have been built, including any metadata such as configuration parameters the user may want to set, compile flags that will be necessary to link with library objects (if the package is a library), or command-line templates for how to invoke the program under various standard actions (if the package is a build tool).
