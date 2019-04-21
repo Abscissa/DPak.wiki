@@ -2,7 +2,7 @@ Log
 -----
 [2019-04-20]
 
-As per issue #1, I'm currently exploring the idea of creating DPak (still open for name suggestions!) as a seamless front-end for [0install}(https://0install.net). First step in this experiment is a CLI tool to convert a dub package from code.dlang.org into a 0install package (well, really more a matter of *wrapping* a dub package inside a 0install package). I don't have this CLI tool functional yet, but as I explained in more detail in issue #1, it's looking promising so far. The eventual idea is to have a caching vibe-d server use this tool to export (theoretically) all dub packages to 0install.
+As per issue #1, I'm currently exploring the idea of creating DPak (still open for name suggestions!) as a seamless front-end for [0install](https://0install.net). First step in this experiment is a CLI tool to convert a dub package from code.dlang.org into a 0install package (well, really more a matter of *wrapping* a dub package inside a 0install package). I don't have this CLI tool functional yet, but as I explained in more detail in issue #1, it's looking promising so far. The eventual idea is to have a caching vibe-d server use this tool to export (theoretically) all dub packages to 0install.
 
 Down below, I'm starting some notes on my findings about the similarities and differences between 0install and dub.
 
