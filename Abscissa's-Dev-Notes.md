@@ -19,3 +19,30 @@ Comparison: DUB vs 0install
 - **Consequences:** **dub:** Obtaining all metadata (such as dependencies) for all versions of a package requires O(n) querying of every individual version of a package. But, nothing else is needed. There is zero publishing overhead for each individual version. **0install:** Just one HTTP(S) request provides ALL metadata about ALL versions of a specific package. The downside is that this involves some publishing overhead: Publishing an update requires always generating a new config file (ie, the xml "feed") which *combines* the information from all previous versions together with info from the new version. This requires extra tooling. 
 
 Clearly there are many pros/cons between both dub and 0install. My current approach is to design DPak as a tool that leverages (and is compatible with) 0install behind-the-scenes, but abstracts away all the downsides, thus introducing benefits similar to dub's. So far, I'm convinced this best-of-both-worlds strategy is entirely feasible via a tool that leverages 0install behind-the-scenes.
+
+Why 0install instead of...?
+--------------------
+
+If DPak utilizes another package manager behind-the-scenes, then it would need to meet the following criteria at a very minimum:
+
+1. Cross-platform (including being linux distro agnostic).
+2. Language-agnostic and buildsystem-agnostic.
+3. Can easily be used as *just* a package manager without a built-in buildsystem getting in the way.
+4. Easily supports selecting a specific version of any package.
+5. Easily supports multiple versions of the same package installed side-by-side.
+6. Fast.
+7. Overall, needs to be suitable for the needs of all D users, not just a majority.
+
+Here are the various package managers I'm aware of, along with how they measure up to DPak's requirements (to the best of my knowledge).
+
+- apt/yum/pacman/etc...: Fails #1 (Linux distro-specific), #4 and #5
+- homebrew/macports:  Fails #1, Mac-specific (not sure about #4/#5)
+- chocolatey: Fails #1, Win-specific (not sure about #4/#5)
+- pip/gems/npm/etc...: Fails #2 (language-specific)
+- dub: Fails #2, #3 and #6, plus various other problems which have already been discussed elsewhere.
+- gradle: I'll admit I'm not especially familiar with this one, but I'm concerned about #3, and also concerned whether it might be more "supports several languages" rather than being truly language-agnostic.
+- nix: Comes tantalizingly close, but fails #4, plus the required Nix expression language is a convoluted mess (I've used it and still just can't wrap my head around it).
+- guix: Not sure about #4. Disallows non-free software, and AFAICT doesn't appear to support alternate package repositories where such software could be hosted, thus fails #7.
+- 0install: Passes #1-#5, #6 yet to be determined but I'm optimistic, #7 looks good so far. And the config format seems both easy enough and powerful enough for DPak to work with.
+- Use a combination of multiple OS-specific managers: Doesn't scale as well as just sticking with one cross-platform manager.
+- Use a combination of multiple language-specific managers: Scales even worse. Not a good enough substitute for #2.
